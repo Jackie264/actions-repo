@@ -66,8 +66,8 @@ DownloadRawgit() {
 	echo "Checking out files from the git repository..."
 	umask 022
 	rm -rf ${SUBDIR}
-	git clone ${OPTS} ${URL} ${SUBDIR}
-	(cd ${SUBDIR} && umask 022 && git checkout ${SOURCE_VERSION})
+	git clone ${OPTS} ${URL} ${SUBDIR} || exit 1
+	(cd ${SUBDIR} && umask 022 && git checkout ${SOURCE_VERSION}) || exit 1
 	export TAR_TIMESTAMP=`cd ${SUBDIR} && git log -1 --format='@%ct'`
 
 	echo "Generating formal git archive (apply .gitattributes rules)"
